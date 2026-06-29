@@ -4,7 +4,6 @@ using System.Text;
 
 namespace HistoryCalculator.Models
 {
-    public class CalculationEntry
-    {
-    }
+    public record CalculationEntry(string Expression, double Result, DateTime CreatedAt);
+    
 }
