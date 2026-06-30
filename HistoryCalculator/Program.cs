@@ -1,4 +1,5 @@
-﻿using HistoryCalculator.Servises;
+﻿using HistoryCalculator.Enums;
+using HistoryCalculator.Servises;
 using System;
 using System.Collections.Generic;
 
@@ -22,7 +23,7 @@ namespace HistoryCalculator
 
                 switch (Console.ReadLine())
                 {
-                    case "1":
+                    case "1" when calc.Mode == CalculatorMode.Standard:
                         Console.Write("First number: ");
                         if (!double.TryParse(Console.ReadLine(), out double a))
                         {
@@ -50,6 +51,27 @@ namespace HistoryCalculator
                             Console.WriteLine($"Error: {ex.Message}");
                         }
                         break;
+
+                    case "1" when calc.Mode == CalculatorMode.Scientific:
+                        Console.WriteLine("sin, cos, tan, sqrt, log, abs");
+                        Console.Write("Operation: ");
+                        string sciOp = Console.ReadLine() ?? "";
+                        Console.Write("Value: ");
+                        if(!double.TryParse(Console.ReadLine(), out double val))
+                        {
+                            Console.WriteLine("Invalid input.");
+                            break;
+                        }
+
+                        try
+                        {
+                            var entry = calc.CalculateScientific(sciOp, val);
+                            Console.WriteLine($"► {entry.Expression} = {Math.Round(entry.Result, 4)}");
+                            history.Add(entry);
+                        }
+                        catch (Exception ex) { Console.WriteLine($"Ошибка: {ex.Message}"); }
+                        break;
+
 
                     case "2":
                         foreach(var e in history.GetLast(5))

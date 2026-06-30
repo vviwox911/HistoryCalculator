@@ -15,7 +15,7 @@ namespace HistoryCalculator.Servises
 
         public void Clear() => _entries.Clear();
 
-        public int Count => _entries.Count;
+        public int Count() => _entries.Count;
 
     }
 }

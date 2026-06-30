@@ -29,6 +29,29 @@ namespace HistoryCalculator.Servises
             
             return new CalculationEntry($"{a} {op} {b}", result, DateTime.Now);
         }
+
+        public CalculationEntry CalculateScientific(string op, double a)
+        {
+            double result = op switch
+            {
+                "sin" => Math.Sin(a * Math.PI / 180),
+                "cos" => Math.Cos(a * Math.PI / 180),
+                "tan" => Math.Tan(a * Math.PI / 180),
+                "sqrt" => a <= 0
+                          ? throw new ArgumentException("Negative value sqrt")
+                          : Math.Sqrt(a),
+                "log" => a <= 0
+                         ? throw new ArgumentException("Log of <= 0 value")
+                         : Math.Log10(a),
+                "abs" => Math.Abs(a),
+                 _ => throw new ArgumentException($"Unknown operation {op}")
+
+
+            };
+
+            return new CalculationEntry($"{op}({a})", result, DateTime.Now);
+        }
     }
-    
 }
+    
+
