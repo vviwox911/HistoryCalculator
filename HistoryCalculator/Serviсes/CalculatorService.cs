@@ -1,7 +1,7 @@
 ﻿using HistoryCalculator.Enums;
 using HistoryCalculator.Models;
 
-namespace HistoryCalculator.Servises
+namespace HistoryCalculator.Services
 {
     public class CalculatorService
     {
@@ -37,11 +37,11 @@ namespace HistoryCalculator.Servises
                 "sin" => Math.Sin(a * Math.PI / 180),
                 "cos" => Math.Cos(a * Math.PI / 180),
                 "tan" => Math.Tan(a * Math.PI / 180),
-                "sqrt" => a <= 0
-                          ? throw new ArgumentException("Negative value sqrt")
+                "sqrt" => a < 0
+                          ? throw new ArgumentException("The square root of a negative number")
                           : Math.Sqrt(a),
                 "log" => a <= 0
-                         ? throw new ArgumentException("Log of <= 0 value")
+                         ? throw new ArgumentException("The number must be above zero")
                          : Math.Log10(a),
                 "abs" => Math.Abs(a),
                  _ => throw new ArgumentException($"Unknown operation {op}")

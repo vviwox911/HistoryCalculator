@@ -1,7 +1,5 @@
 ﻿using HistoryCalculator.Enums;
-using HistoryCalculator.Servises;
-using System;
-using System.Collections.Generic;
+using HistoryCalculator.Services;
 
 namespace HistoryCalculator
 {
@@ -14,27 +12,27 @@ namespace HistoryCalculator
 
             while (true)
             {
-                Console.WriteLine($"\n=== History Calcululator [{calc.Mode}] ===");
+                Console.WriteLine($"\n=== History Calculator [{calc.Mode}] ===");
                 Console.WriteLine("[1] Calculate");
                 Console.WriteLine("[2] View History");
                 Console.WriteLine("[3] Switch Mode");
                 Console.WriteLine("[0] Exit");
                 Console.Write("Your choice: ");
 
-                switch (Console.ReadLine())
+                switch (Console.ReadLine()?.Trim())
                 {
                     case "1" when calc.Mode == CalculatorMode.Standard:
                         Console.Write("First number: ");
-                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        if (!double.TryParse(Console.ReadLine()?.Trim(), out double a))
                         {
                             Console.WriteLine("Invalid input.");
                             break;
                         }
                         Console.Write("Operation (+, -, *, /): ");
-                        string op = Console.ReadLine() ?? "+";
+                        string op = Console.ReadLine()?.Trim() ?? "+";
 
                         Console.Write("Second number:");
-                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        if (!double.TryParse(Console.ReadLine()?.Trim(), out double b))
                         {
                             Console.WriteLine("Invalid input.");
                             break;
@@ -43,7 +41,7 @@ namespace HistoryCalculator
                         try
                         {
                             var entry = calc.Calculate(a, op, b);
-                            Console.WriteLine($"{entry.Expression} = {entry.Result}");
+                            Console.WriteLine($"{entry.Expression} = {Math.Round(entry.Result, 4)}");
                             history.Add(entry);
                         }
                         catch (Exception ex)
@@ -55,9 +53,9 @@ namespace HistoryCalculator
                     case "1" when calc.Mode == CalculatorMode.Scientific:
                         Console.WriteLine("sin, cos, tan, sqrt, log, abs");
                         Console.Write("Operation: ");
-                        string sciOp = Console.ReadLine() ?? "";
+                        string sciOp = Console.ReadLine()?.Trim() ?? "";
                         Console.Write("Value: ");
-                        if(!double.TryParse(Console.ReadLine(), out double val))
+                        if(!double.TryParse(Console.ReadLine()?.Trim(), out double val))
                         {
                             Console.WriteLine("Invalid input.");
                             break;
@@ -69,11 +67,16 @@ namespace HistoryCalculator
                             Console.WriteLine($"► {entry.Expression} = {Math.Round(entry.Result, 4)}");
                             history.Add(entry);
                         }
-                        catch (Exception ex) { Console.WriteLine($"Ошибка: {ex.Message}"); }
+                        catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); }
                         break;
 
 
                     case "2":
+                        if(history.Count == 0)
+                        {
+                            Console.WriteLine("History is empty");
+                            break;
+                        }
                         foreach(var e in history.GetLast(5))
                             Console.WriteLine($"{e.Expression} = {e.Result}");
                         break;

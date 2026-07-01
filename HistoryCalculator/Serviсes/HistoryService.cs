@@ -1,9 +1,7 @@
 ﻿using HistoryCalculator.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace HistoryCalculator.Servises
+
+namespace HistoryCalculator.Services
 {
     public class HistoryService
     {
@@ -15,7 +13,7 @@ namespace HistoryCalculator.Servises
 
         public void Clear() => _entries.Clear();
 
-        public int Count() => _entries.Count;
+        public int Count => _entries.Count;
 
     }
 }
