@@ -1,7 +1,7 @@
 ﻿using HistoryCalculator.Enums;
 using HistoryCalculator.Models;
 
-namespace HistoryCalculator.Servises
+namespace HistoryCalculator.Services
 {
     public class CalculatorService
     {
@@ -29,6 +29,29 @@ namespace HistoryCalculator.Servises
             
             return new CalculationEntry($"{a} {op} {b}", result, DateTime.Now);
         }
+
+        public CalculationEntry CalculateScientific(string op, double a)
+        {
+            double result = op switch
+            {
+                "sin" => Math.Sin(a * Math.PI / 180),
+                "cos" => Math.Cos(a * Math.PI / 180),
+                "tan" => Math.Tan(a * Math.PI / 180),
+                "sqrt" => a < 0
+                          ? throw new ArgumentException("The square root of a negative number")
+                          : Math.Sqrt(a),
+                "log" => a <= 0
+                         ? throw new ArgumentException("The number must be above zero")
+                         : Math.Log10(a),
+                "abs" => Math.Abs(a),
+                 _ => throw new ArgumentException($"Unknown operation {op}")
+
+
+            };
+
+            return new CalculationEntry($"{op}({a})", result, DateTime.Now);
+        }
     }
-    
 }
+    
+

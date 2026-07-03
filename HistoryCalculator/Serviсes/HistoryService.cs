@@ -1,9 +1,7 @@
 ﻿using HistoryCalculator.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace HistoryCalculator.Servises
+
+namespace HistoryCalculator.Services
 {
     public class HistoryService
     {
